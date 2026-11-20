@@ -45,6 +45,6 @@ opod <- arc_read(
 # 7) množství je uvedeno v tisících m3 za měsíc; přiřaďte správně jednotky a převeďte na m3/s, ať máte lepší představu o teoretickém odebraném průtoku v ORP
 # 8) vytvořte proměnnou, která bude reprezentovat datum (vždy začátek měsíce); vycházeje ze sloupců pro rok a měsíc
 # 9) sestavte graf získané časové řady (liniový, sloupcový nebo jiný vhodný typ), kde na ose x bude vyneseno datum a na ose y bude vynesen průtok (se správnými jednotkami)
-# 10) okomentovaný R skript (soubor.R) a graf (soubor .png) odevzdejte do Classroomu k ohodonocení
+# 10) okomentovaný R skript (soubor .R) a graf (soubor .png) odevzdejte do Classroomu k ohodonocení
 
 # přidělení ORP studentům uvádí přiložený soubor 'rozdeleni_orp_studentum.rds'
