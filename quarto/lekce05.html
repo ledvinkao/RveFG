@@ -2234,8 +2234,8 @@ vertical-align: -.125em;
   <li><a href="#prerekvizity" id="toc-prerekvizity" class="nav-link active" data-scroll-target="#prerekvizity">Prerekvizity</a></li>
   <li><a href="#textové-řetězce" id="toc-textové-řetězce" class="nav-link" data-scroll-target="#textové-řetězce">Textové řetězce</a></li>
   <li><a href="#tvorba-textových-řetězců" id="toc-tvorba-textových-řetězců" class="nav-link" data-scroll-target="#tvorba-textových-řetězců">Tvorba textových řetězců</a></li>
-  <li><a href="#funkce-str_c-a-str_glue" id="toc-funkce-str_c-a-str_glue" class="nav-link" data-scroll-target="#funkce-str_c-a-str_glue">Funkce <code>str_c()</code> a <code>str_glue()</code></a></li>
-  <li><a href="#funkce-str_flatten" id="toc-funkce-str_flatten" class="nav-link" data-scroll-target="#funkce-str_flatten">Funkce <code>str_flatten()</code></a></li>
+  <li><a href="#funkce-str_c-a-str_glue" id="toc-funkce-str_c-a-str_glue" class="nav-link" data-scroll-target="#funkce-str_c-a-str_glue">Funkce str_c() a str_glue()</a></li>
+  <li><a href="#funkce-str_flatten" id="toc-funkce-str_flatten" class="nav-link" data-scroll-target="#funkce-str_flatten">Funkce str_flatten()</a></li>
   <li><a href="#dotazování-se-na-délku-řetězce-a-subsetting-řetězce" id="toc-dotazování-se-na-délku-řetězce-a-subsetting-řetězce" class="nav-link" data-scroll-target="#dotazování-se-na-délku-řetězce-a-subsetting-řetězce">Dotazování se na délku řetězce a subsetting řetězce</a></li>
   <li><a href="#regulární-výrazy" id="toc-regulární-výrazy" class="nav-link" data-scroll-target="#regulární-výrazy">Regulární výrazy</a></li>
   <li><a href="#nahrazování-částí-řetězců" id="toc-nahrazování-částí-řetězců" class="nav-link" data-scroll-target="#nahrazování-částí-řetězců">Nahrazování částí řetězců</a></li>
@@ -2258,7 +2258,7 @@ vertical-align: -.125em;
     <div>
     <div class="quarto-title-meta-heading">Autor</div>
     <div class="quarto-title-meta-contents">
-             <p>Ondřej Ledvinka </p>
+             <p>Ondřej Ledvinka <a href="mailto:ledvinka@natur.cuni.cz" class="quarto-title-author-email"><i class="bi bi-envelope"></i></a> </p>
           </div>
   </div>
     
@@ -2272,7 +2272,7 @@ vertical-align: -.125em;
     <div>
     <div class="quarto-title-meta-heading">Upraveno</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">20. listopadu 2026</p>
+      <p class="date-modified">27. listopadu 2026</p>
     </div>
   </div>
     
@@ -2990,7 +2990,7 @@ The following object is masked from &#39;package:utils&#39;:
 </div>
 </section>
 <section id="funkce-str_c-a-str_glue" class="level2">
-<h2 class="anchored" data-anchor-id="funkce-str_c-a-str_glue">Funkce <code>str_c()</code> a <code>str_glue()</code></h2>
+<h2 class="anchored" data-anchor-id="funkce-str_c-a-str_glue">Funkce str_c() a str_glue()</h2>
 <p>Obě funkce jsou určené k lepení textových řetězců. Obě akceptují recyklaci vektorů, ale jejich přístup se trochu liší. Funkce <code>str_glue()</code> je založena na balíčku <code>glue</code> a zbavuje nás povinnosti psát tolik uvozovek.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># funkce str_glue() lepí řetězce pomocí složených závorek uvnitř stavěného řetězce za využití nějakého vektoru, který již existuje</span></span>
@@ -3026,7 +3026,7 @@ Moje řeka se jmenuje Morava</code></pre>
 </div>
 </section>
 <section id="funkce-str_flatten" class="level2">
-<h2 class="anchored" data-anchor-id="funkce-str_flatten">Funkce <code>str_flatten()</code></h2>
+<h2 class="anchored" data-anchor-id="funkce-str_flatten">Funkce str_flatten()</h2>
 <p>Tato funkce bere vektor s řetězci a všechny jeho prvky kombinuje do jednoho řetězce (jednoprvkového textového vektoru).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str_flatten</span>(</span>

@@ -1,12 +1,14 @@
 ---
 title: "Textové řetězce a základy práce s regulárními výrazy; faktory"
-author: "Ondřej Ledvinka"
+author: 
+    name: Ondřej Ledvinka
+    email: "ledvinka@natur.cuni.cz"
 format: html
 embed-resources: true
 toc: true
 editor: visual
 date: 2026-11-24
-date-modified: '`r Sys.Date()`'
+date-modified: today
 bibliography: references_RveFG.bib
 csl: geografie-sbornik-cgs.csl
 theme: darkly
@@ -122,7 +124,7 @@ reky2
 # nevyplatí se to ani tehdy, když spolupracujeme s lidmi, kteří mají jinak nastavený OS než my; vlastně se může jednat o nás samotné pokud máme různé OS na vlastních pracovních stanicích
 ```
 
-## Funkce `str_c()` a `str_glue()`
+## Funkce str_c() a str_glue()
 
 Obě funkce jsou určené k lepení textových řetězců. Obě akceptují recyklaci vektorů, ale jejich přístup se trochu liší. Funkce `str_glue()` je založena na balíčku `glue` a zbavuje nás povinnosti psát tolik uvozovek.
 
@@ -145,7 +147,7 @@ str_c("moje řeka se jmenuje ", vek) |>
   class()
 ```
 
-## Funkce `str_flatten()`
+## Funkce str_flatten()
 
 Tato funkce bere vektor s řetězci a všechny jeho prvky kombinuje do jednoho řetězce (jednoprvkového textového vektoru).
 
