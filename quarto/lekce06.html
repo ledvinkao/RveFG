@@ -2233,9 +2233,9 @@ vertical-align: -.125em;
   <ul>
   <li><a href="#prerekvizity" id="toc-prerekvizity" class="nav-link active" data-scroll-target="#prerekvizity">Prerekvizity</a></li>
   <li><a href="#datum-a-čas" id="toc-datum-a-čas" class="nav-link" data-scroll-target="#datum-a-čas">Datum a čas</a></li>
-  <li><a href="#funkce-balíčku-lubridate-usnadňující-zisk-komponent" id="toc-funkce-balíčku-lubridate-usnadňující-zisk-komponent" class="nav-link" data-scroll-target="#funkce-balíčku-lubridate-usnadňující-zisk-komponent">Funkce balíčku <code>lubridate</code> usnadňující zisk komponent</a></li>
-  <li><a href="#funkce-balíčku-lubridate-pro-sestavení-datumu-a-času-z-textového-řetězce" id="toc-funkce-balíčku-lubridate-pro-sestavení-datumu-a-času-z-textového-řetězce" class="nav-link" data-scroll-target="#funkce-balíčku-lubridate-pro-sestavení-datumu-a-času-z-textového-řetězce">Funkce balíčku <code>lubridate</code> pro sestavení datumu a času z textového řetězce</a></li>
-  <li><a href="#funkce-balíčku-lubridate-pro-sestavení-datumu-a-času-z-jedntolivých-komponent" id="toc-funkce-balíčku-lubridate-pro-sestavení-datumu-a-času-z-jedntolivých-komponent" class="nav-link" data-scroll-target="#funkce-balíčku-lubridate-pro-sestavení-datumu-a-času-z-jedntolivých-komponent">Funkce balíčku <code>lubridate</code> pro sestavení datumu a času z jedntolivých komponent</a></li>
+  <li><a href="#funkce-balíčku-lubridate-usnadňující-zisk-komponent" id="toc-funkce-balíčku-lubridate-usnadňující-zisk-komponent" class="nav-link" data-scroll-target="#funkce-balíčku-lubridate-usnadňující-zisk-komponent">Funkce balíčku lubridate usnadňující zisk komponent</a></li>
+  <li><a href="#funkce-balíčku-lubridate-pro-sestavení-datumu-a-času-z-textového-řetězce" id="toc-funkce-balíčku-lubridate-pro-sestavení-datumu-a-času-z-textového-řetězce" class="nav-link" data-scroll-target="#funkce-balíčku-lubridate-pro-sestavení-datumu-a-času-z-textového-řetězce">Funkce balíčku lubridate pro sestavení datumu a času z textového řetězce</a></li>
+  <li><a href="#funkce-balíčku-lubridate-pro-sestavení-datumu-a-času-z-jedntolivých-komponent" id="toc-funkce-balíčku-lubridate-pro-sestavení-datumu-a-času-z-jedntolivých-komponent" class="nav-link" data-scroll-target="#funkce-balíčku-lubridate-pro-sestavení-datumu-a-času-z-jedntolivých-komponent">Funkce balíčku lubridate pro sestavení datumu a času z jedntolivých komponent</a></li>
   <li><a href="#zaokrouhlování-ve-smyslu-datumu-a-času" id="toc-zaokrouhlování-ve-smyslu-datumu-a-času" class="nav-link" data-scroll-target="#zaokrouhlování-ve-smyslu-datumu-a-času">Zaokrouhlování (ve smyslu datumu a času)</a></li>
   <li><a href="#časová-rozmezí" id="toc-časová-rozmezí" class="nav-link" data-scroll-target="#časová-rozmezí">Časová rozmezí</a></li>
   <li><a href="#časové-zóny" id="toc-časové-zóny" class="nav-link" data-scroll-target="#časové-zóny">Časové zóny</a></li>
@@ -2272,7 +2272,7 @@ vertical-align: -.125em;
     <div>
     <div class="quarto-title-meta-heading">Upraveno</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">27. listopadu 2026</p>
+      <p class="date-modified">1. prosince 2026</p>
     </div>
   </div>
     
@@ -2329,11 +2329,11 @@ The following object is masked from &#39;package:utils&#39;:
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># tidyverse obsahuje i balíček lubridate, a tedy můžeme použít následující funkce pro zjištění aktuálního datumu nebo času</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">today</span>()</span></code></pre></div><button title="Zkopírovat do schránky" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] &quot;2026-11-27&quot;</code></pre>
+<pre><code>[1] &quot;2026-12-01&quot;</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">now</span>()</span></code></pre></div><button title="Zkopírovat do schránky" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] &quot;2026-11-27 12:28:15 CET&quot;</code></pre>
+<pre><code>[1] &quot;2026-12-01 22:45:33 CET&quot;</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># díky tabulce 17.1 knihy R4DS víme, že můžeme jednotlivé komponenty získat pomocí nějakých zkratek</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co"># ukažme si to hlavně na datumu</span></span>
@@ -2350,17 +2350,17 @@ The following object is masked from &#39;package:utils&#39;:
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">today</span>() <span class="sc">|&gt;</span> </span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">format</span>(<span class="at">format =</span> <span class="st">&quot;%m&quot;</span>)</span></code></pre></div><button title="Zkopírovat do schránky" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] &quot;11&quot;</code></pre>
+<pre><code>[1] &quot;12&quot;</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">today</span>() <span class="sc">|&gt;</span> </span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">format</span>(<span class="at">format =</span> <span class="st">&quot;%d&quot;</span>)</span></code></pre></div><button title="Zkopírovat do schránky" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] &quot;27&quot;</code></pre>
+<pre><code>[1] &quot;01&quot;</code></pre>
 </div>
 </div>
 </section>
 <section id="funkce-balíčku-lubridate-usnadňující-zisk-komponent" class="level2">
-<h2 class="anchored" data-anchor-id="funkce-balíčku-lubridate-usnadňující-zisk-komponent">Funkce balíčku <code>lubridate</code> usnadňující zisk komponent</h2>
+<h2 class="anchored" data-anchor-id="funkce-balíčku-lubridate-usnadňující-zisk-komponent">Funkce balíčku lubridate usnadňující zisk komponent</h2>
 <p>Ukázali jsme si, jak lze extrahovat jednotlivé komponenty pomocí několika základních funkcí <code>R</code>. Nyní si ukážeme, že existují jednodušší postupy získávání těchto komponent. Ty navíc ve výsledku jsou třídy <em>integer</em>, což může mít své výhody, kdy např. po takové konverzi můžeme grupovat či vybírat řádky tabulky.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># zisk roku</span></span>
@@ -2371,38 +2371,38 @@ The following object is masked from &#39;package:utils&#39;:
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># zisk měsíce</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">month</span>(<span class="fu">now</span>())</span></code></pre></div><button title="Zkopírovat do schránky" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 11</code></pre>
+<pre><code>[1] 12</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># u dnů rozlišujeme hned několik typů</span></span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">yday</span>(<span class="fu">now</span>()) <span class="co"># tzv. Juliánský den (pořadí dne v roce od 1 do 365, někdy 366)</span></span></code></pre></div><button title="Zkopírovat do schránky" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 331</code></pre>
+<pre><code>[1] 335</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mday</span>(<span class="fu">now</span>()) <span class="co"># den v měsíci</span></span></code></pre></div><button title="Zkopírovat do schránky" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 27</code></pre>
+<pre><code>[1] 1</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wday</span>(<span class="fu">now</span>(), <span class="co"># den v týdnu</span></span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">week_start =</span> <span class="dv">1</span>) <span class="co"># když nenastavíme, je neděle brána jako první den v týdnu</span></span></code></pre></div><button title="Zkopírovat do schránky" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 5</code></pre>
+<pre><code>[1] 2</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">hour</span>(<span class="fu">now</span>())</span></code></pre></div><button title="Zkopírovat do schránky" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 12</code></pre>
+<pre><code>[1] 22</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">minute</span>(<span class="fu">now</span>())</span></code></pre></div><button title="Zkopírovat do schránky" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 28</code></pre>
+<pre><code>[1] 45</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">second</span>(<span class="fu">now</span>())</span></code></pre></div><button title="Zkopírovat do schránky" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 15.73621</code></pre>
+<pre><code>[1] 33.81688</code></pre>
 </div>
 </div>
 </section>
 <section id="funkce-balíčku-lubridate-pro-sestavení-datumu-a-času-z-textového-řetězce" class="level2">
-<h2 class="anchored" data-anchor-id="funkce-balíčku-lubridate-pro-sestavení-datumu-a-času-z-textového-řetězce">Funkce balíčku <code>lubridate</code> pro sestavení datumu a času z textového řetězce</h2>
+<h2 class="anchored" data-anchor-id="funkce-balíčku-lubridate-pro-sestavení-datumu-a-času-z-textového-řetězce">Funkce balíčku lubridate pro sestavení datumu a času z textového řetězce</h2>
 <p><code>R</code> respektuje datum a čas (a taky je tak ukládá do souborů), jak mu nakazuje celosvětová norma <em>ISO 8601</em>. V té se zleva doprava jde od nevyšších časových jednotek (rok) k nejnišším časovým jednotkám (sekunda), kde komponenty datumu jsou odděleny spojovníky (v angl. <em>hypheny</em>), následuje mezera (nebo písmeno T) a pak probíhá čas, jehož komponenty jsou odděleny dvojtečkami<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>. Někdy ale dostaneme k rukám textové řetězce ke konverzi na datum (sloupce značeny <code>&lt;date&gt;</code>) či datum a čas (sloupce značeny <code>&lt;dttm&gt;</code>), které neodpovídají tomuto řazení. Proto balíček <code>lubridate</code> přichází s funkcemi jejichž názvy jsou složeny z počátečníh písmen názvů jednotlivých komponent. Ukažme si jejich význam.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># funkce ymd() očekává standard, tedy rok-mesic-den</span></span>
@@ -2444,7 +2444,7 @@ The following object is masked from &#39;package:utils&#39;:
 </div>
 </section>
 <section id="funkce-balíčku-lubridate-pro-sestavení-datumu-a-času-z-jedntolivých-komponent" class="level2">
-<h2 class="anchored" data-anchor-id="funkce-balíčku-lubridate-pro-sestavení-datumu-a-času-z-jedntolivých-komponent">Funkce balíčku <code>lubridate</code> pro sestavení datumu a času z jedntolivých komponent</h2>
+<h2 class="anchored" data-anchor-id="funkce-balíčku-lubridate-pro-sestavení-datumu-a-času-z-jedntolivých-komponent">Funkce balíčku lubridate pro sestavení datumu a času z jedntolivých komponent</h2>
 <p>Kromě toho, že můžeme na datum (či datum s časem) konvertovat textové řetězce, stává se, že máme napřed k dispozici jednotlové komponenty a ty pak potřebujeme sloučit do datumu (či datumu s časem). Zde pomáhají funkce <code>make_date()</code> a <code>make_datetime()</code>.</p>
 <p>Pro ukázku si vezmeme časové řady nasycení vody kyslíkem v terénu ze souboru s daty, který nyní máme jako nový přiložený materiál v ZIP souboru.</p>
 <div class="cell">
@@ -2610,13 +2610,13 @@ The following object is masked from &#39;package:utils&#39;:
 <span id="cb53-4"><a href="#cb53-4" aria-hidden="true" tabindex="-1"></a><span class="co"># výsledek se ukazuje ve dnech</span></span>
 <span id="cb53-5"><a href="#cb53-5" aria-hidden="true" tabindex="-1"></a>uk_age</span></code></pre></div><button title="Zkopírovat do schránky" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Time difference of 247868 days</code></pre>
+<pre><code>Time difference of 247872 days</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="co"># trvání jsou uváděna ve vteřinách s přibližnou jednotkou, které lidé běžně rozumí více, v závorce</span></span>
 <span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>uk_age <span class="sc">|&gt;</span> </span>
 <span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.duration</span>()</span></code></pre></div><button title="Zkopírovat do schránky" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] &quot;21415795200s (~678.63 years)&quot;</code></pre>
+<pre><code>[1] &quot;21416140800s (~678.64 years)&quot;</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="co"># snad kromě měsíců, u kterých je těžké určit jejich trvání ve vteřinách kvůli různým délkám, má každá časová jednotka (největší rok) svoji funkci pro určení trvání, jako je např. dyears()</span></span>
 <span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a><span class="fu">dyears</span>(<span class="dv">700</span>)</span></code></pre></div><button title="Zkopírovat do schránky" class="code-copy-button"><i class="bi"></i></button></div>
@@ -2627,16 +2627,16 @@ The following object is masked from &#39;package:utils&#39;:
 <span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a><span class="co"># kolik asi let bude trvat do 700. výročí UK?</span></span>
 <span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a><span class="fu">dyears</span>(<span class="dv">700</span>) <span class="sc">-</span> <span class="fu">as.duration</span>(uk_age)</span></code></pre></div><button title="Zkopírovat do schránky" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] &quot;674524800s (~21.37 years)&quot;</code></pre>
+<pre><code>[1] &quot;674179200s (~21.36 years)&quot;</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a><span class="co"># což dopomáhá i k získávání nových chětných datumů</span></span>
 <span id="cb61-2"><a href="#cb61-2" aria-hidden="true" tabindex="-1"></a><span class="fu">today</span>() <span class="sc">+</span> <span class="fu">ddays</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Zkopírovat do schránky" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] &quot;2026-11-28&quot;</code></pre>
+<pre><code>[1] &quot;2026-12-02&quot;</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a><span class="fu">today</span>() <span class="sc">-</span> <span class="fu">dyears</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Zkopírovat do schránky" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] &quot;2025-11-26 18:00:00 UTC&quot;</code></pre>
+<pre><code>[1] &quot;2025-11-30 18:00:00 UTC&quot;</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a><span class="co"># trvání jsou citlivá na časové zóny, takže je někdy lepší se zaměřit se na období</span></span>
 <span id="cb65-2"><a href="#cb65-2" aria-hidden="true" tabindex="-1"></a><span class="co"># časová období poznáme podle toho, že čísla časových jednotek jsou následována patřičnou zkratkou</span></span>
@@ -2698,7 +2698,7 @@ The following object is masked from &#39;package:utils&#39;:
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a><span class="fu">now</span>() <span class="sc">|&gt;</span> </span>
 <span id="cb73-2"><a href="#cb73-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">with_tz</span>(<span class="st">&quot;Asia/Tokyo&quot;</span>)</span></code></pre></div><button title="Zkopírovat do schránky" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] &quot;2026-11-27 20:28:16 JST&quot;</code></pre>
+<pre><code>[1] &quot;2026-12-02 06:45:35 JST&quot;</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb75"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a><span class="co"># dále řekněme, že jsme si všimli, že časová zóna uvedená ve sloupci dt je nesprávná (UTC) a potřebujeme se tak dostat do naší časové zóny</span></span>
 <span id="cb75-2"><a href="#cb75-2" aria-hidden="true" tabindex="-1"></a>nasyceni <span class="sc">|&gt;</span> </span>
@@ -2778,17 +2778,23 @@ The following object is masked from &#39;package:utils&#39;:
 <span id="cb89-16"><a href="#cb89-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">collect</span>()</span>
 <span id="cb89-17"><a href="#cb89-17" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb89-18"><a href="#cb89-18" aria-hidden="true" tabindex="-1"></a><span class="co"># prohlédneme výsledek</span></span>
-<span id="cb89-19"><a href="#cb89-19" aria-hidden="true" tabindex="-1"></a>rady</span></code></pre></div><button title="Zkopírovat do schránky" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb89-19"><a href="#cb89-19" aria-hidden="true" tabindex="-1"></a>rady2</span></code></pre></div><button title="Zkopírovat do schránky" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>FileSystemDataset with 47 Parquet files
-7 columns
-obj_id: string
-dt: timestamp[us, tz=UTC]
-tscon_id: string
-value: double
-unit_id: string
-aspect: string
-year: int32</code></pre>
+<pre><code># A tibble: 5,777 × 10
+   obj_id     dt                  tscon_id value unit_id.x aspect  year tscon_ds
+   &lt;chr&gt;      &lt;dttm&gt;              &lt;chr&gt;    &lt;dbl&gt; &lt;chr&gt;     &lt;chr&gt;  &lt;int&gt; &lt;chr&gt;   
+ 1 0-203-1-0… 2008-01-09 06:15:00 CA0005   121.  PCT       &lt;NA&gt;    2008 nasycen…
+ 2 0-203-1-0… 2008-01-14 10:00:00 CA0005   106.  PCT       &lt;NA&gt;    2008 nasycen…
+ 3 0-203-1-0… 2008-02-06 06:15:00 CA0005    89   PCT       &lt;NA&gt;    2008 nasycen…
+ 4 0-203-1-0… 2008-02-12 15:30:00 CA0005   114.  PCT       &lt;NA&gt;    2008 nasycen…
+ 5 0-203-1-0… 2008-03-05 06:30:00 CA0005    96.5 PCT       &lt;NA&gt;    2008 nasycen…
+ 6 0-203-1-0… 2008-03-11 10:00:00 CA0005   111.  PCT       &lt;NA&gt;    2008 nasycen…
+ 7 0-203-1-0… 2008-03-19 06:00:00 CA0005    94.3 PCT       &lt;NA&gt;    2008 nasycen…
+ 8 0-203-1-0… 2008-04-09 06:00:00 CA0005    93.8 PCT       &lt;NA&gt;    2008 nasycen…
+ 9 0-203-1-0… 2008-04-14 08:50:00 CA0005   115.  PCT       &lt;NA&gt;    2008 nasycen…
+10 0-203-1-0… 2008-04-23 09:45:00 CA0005    79.8 PCT       &lt;NA&gt;    2008 nasycen…
+# ℹ 5,767 more rows
+# ℹ 2 more variables: unit_id.y &lt;chr&gt;, unit_ds &lt;chr&gt;</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb91"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb91-1"><a href="#cb91-1" aria-hidden="true" tabindex="-1"></a><span class="co"># protože zde jde vlastně o databázové dotazy předtím, než se data načtou do RAM,</span></span>
 <span id="cb91-2"><a href="#cb91-2" aria-hidden="true" tabindex="-1"></a><span class="co"># dotaz si lze zobrazit funkcí show_query()</span></span>

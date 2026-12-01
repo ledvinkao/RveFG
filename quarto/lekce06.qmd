@@ -63,7 +63,7 @@ today() |>
   format(format = "%d")
 ```
 
-## Funkce balíčku `lubridate` usnadňující zisk komponent
+## Funkce balíčku lubridate usnadňující zisk komponent
 
 Ukázali jsme si, jak lze extrahovat jednotlivé komponenty pomocí několika základních funkcí `R`. Nyní si ukážeme, že existují jednodušší postupy získávání těchto komponent. Ty navíc ve výsledku jsou třídy *integer*, což může mít své výhody, kdy např. po takové konverzi můžeme grupovat či vybírat řádky tabulky.
 
@@ -90,7 +90,7 @@ minute(now())
 second(now())
 ```
 
-## Funkce balíčku `lubridate` pro sestavení datumu a času z textového řetězce
+## Funkce balíčku lubridate pro sestavení datumu a času z textového řetězce
 
 `R` respektuje datum a čas (a taky je tak ukládá do souborů), jak mu nakazuje celosvětová norma *ISO 8601*. V té se zleva doprava jde od nevyšších časových jednotek (rok) k nejnišším časovým jednotkám (sekunda), kde komponenty datumu jsou odděleny spojovníky (v angl. *hypheny*), následuje mezera (nebo písmeno T) a pak probíhá čas, jehož komponenty jsou odděleny dvojtečkami[^2]. Někdy ale dostaneme k rukám textové řetězce ke konverzi na datum (sloupce značeny `<date>`) či datum a čas (sloupce značeny `<dttm>`), které neodpovídají tomuto řazení. Proto balíček `lubridate` přichází s funkcemi jejichž názvy jsou složeny z počátečníh písmen názvů jednotlivých komponent. Ukažme si jejich význam.
 
@@ -123,7 +123,7 @@ dmy_hm("01. 12. 2026 08:10",
        tz = "Europe/Prague") # k časovým zónám se vrátíme
 ```
 
-## Funkce balíčku `lubridate` pro sestavení datumu a času z jedntolivých komponent
+## Funkce balíčku lubridate pro sestavení datumu a času z jedntolivých komponent
 
 Kromě toho, že můžeme na datum (či datum s časem) konvertovat textové řetězce, stává se, že máme napřed k dispozici jednotlové komponenty a ty pak potřebujeme sloučit do datumu (či datumu s časem). Zde pomáhají funkce `make_date()` a `make_datetime()`.
 
@@ -351,7 +351,7 @@ rady2 <- rady |>
   collect()
 
 # prohlédneme výsledek
-rady
+rady2
 
 # protože zde jde vlastně o databázové dotazy předtím, než se data načtou do RAM,
 # dotaz si lze zobrazit funkcí show_query()
