@@ -1,12 +1,14 @@
 ---
-title: "Interentové stránky jako zdroj dat; základy funkcionálního programování"
-author: "Ondřej Ledvinka"
+title: "Internetové stránky jako zdroj dat; základy funkcionálního programování; rastrová geodata"
+author: 
+    name: Ondřej Ledvinka
+    email: "ledvinka@natur.cuni.cz"
 format: html
 embed-resources: true
 toc: true
 editor: visual
-date: 2025-12-02
-date-modified: '`r Sys.Date()`'
+date: 2026-12-08
+date-modified: today
 bibliography: references_RveFG.bib
 csl: geografie-sbornik-cgs.csl
 theme: darkly
@@ -18,13 +20,13 @@ engine: knit
 
 V následujícím se předpokládá, že již máme založený R projekt ze začátku kurzu. To znamená, že máme možnost využívat relativní cesty k souborům a jiné výhody práce s R projektem. Dále se předpokládá, že máme kvalitní připojení k internetu, jelikož se může stát, že budeme instalovat chybějící balíčky. Internetové připojení je nutností při získávání dat z internetu.
 
-Pokud možno, budeme také pracovat s nejnovějšími verzemi `R` (v současnosti `r R.Version()$version.string` – `r R.Version()$nickname` z `r paste(R.Version()$year, R.Version()$month, R.Version()$day, sep = "-")`) a RStudio (v současnosti RStudio 2025.09.2+418 "Cucumberleaf Sunflower" z 2025-10-20).
+Pokud možno, budeme také pracovat s nejnovějšími verzemi `R` (v současnosti `r R.Version()$version.string` – `r R.Version()$nickname` z `r paste(R.Version()$year, R.Version()$month, R.Version()$day, sep = "-")`) a RStudio (v současnosti RStudio 2025.11.0+203 "Montauk Daisy").
 
 ## Internet jako zdroj dat
 
-Stane se, že na internetu se nacházejí data, která potřebujeme, ale nejsou standardně nabízena v běžném souborovém formátu, jako je CSV apod. Je běžným zvykem data a webové stránky s nimi chránit a současné metody tvorby webových stránek nám život úplně neusnadňují. Když není zbytí, musíme se někdy uchýlit k tzv. *web scragpingu*, který ale bývá často považován za jakousi pololegální činnost. Existují `R` balíčky, které nám taková data pomáhají stahovat, slušně se serveru ptají, zda je stahování v pořádku a umožnují napodobovat lidské sezení u webovýh stránek.
+Stane se, že na internetu se nacházejí data, která potřebujeme, ale nejsou standardně nabízena v běžném souborovém formátu, jako je CSV apod. Je běžným zvykem data a webové stránky s nimi chránit a současné metody tvorby webových stránek nám život úplně neusnadňují. Když není zbytí, musíme se někdy uchýlit k tzv. *web scrapingu*, který ale bývá často považován za jakousi pololegální činnost. Existují `R` balíčky, které nám taková data pomáhají stahovat, slušně se serveru ptají, zda je stahování v pořádku a umožnují napodobovat lidské sezení u webovýh stránek.
 
-Nejznámějším balíčkem určeným ke stahování dat z webových stránek je balíček `rvest` a v knize @wickham2023 je mu věnována kap. 24. V kostce jde o uložení webové stránky do objketu a separování prvků na ní podle znaků jazyků HTML, CSS apod. Takto si lze v `R` vytvořit klasickou tabulku, kterou pak již můžeme zpracovávat, jak jsme zvyklí. Někdy trvá docela dlouho, než přijdeme na nějaký systém, a to včetně nalezení správného odkazu.
+Nejznámějším balíčkem určeným ke stahování dat z webových stránek je balíček `rvest` a v knize @wickham2023 je mu věnována kap. 24. V kostce jde o uložení webové stránky do objektu a separování prvků na ní podle znaků jazyků HTML, CSS apod. Takto si lze v `R` vytvořit klasickou tabulku, kterou pak již můžeme zpracovávat, jak jsme zvyklí. Někdy trvá docela dlouho, než přijdeme na nějaký systém, a to včetně nalezení správného odkazu.
 
 Uveďme několik ukázek.
 
@@ -39,46 +41,59 @@ xfun::pkg_attach2("tidyverse",
 # řekněme, že budeme chtít získat tabulku která se nachází na odkaze https://developers.google.com/earth-engine/datasets/catalog/ESA_WorldCover_v100
 url <- "https://developers.google.com/earth-engine/datasets/catalog/ESA_WorldCover_v100"
 
-tabs <- url |> 
+# nyní začneme tuto internetovou tabulku převádět do tibble objektu
+tabs <- 
+  url |>
   read_html() |> # načítáme stránku z url
-  html_table() # separujeme tabulky
+  html_table() # separujeme tabulky ze webových stránek
 
-# jde o seznam (list) se dvěma prvky, přičemž druhý je tabulka, kterou potřebujeme
-# takže extrahujeme dvojitými hranatými závorkami
+# teď jde o seznam (list) se dvěma prvky, přičemž druhý je tabulka, kterou potřebujeme
+# takže extrahujeme např. dvojitými hranatými závorkami
 tab <- tabs[[2]]
 
-# prohlédneme
+# prohlédneme výsledek
 tab
 
 # ukažme ještě složitější případ a jak si např. skládat odkazy na soubory
 # demonstrujme na zveřejněných hydrologických datech z Polska
 url2 <- "https://danepubliczne.imgw.pl/data/arch/ost_hydro/"
 
-tab2 <- tibble(path1 = str_c(url2,
-                             url2 |> 
-                               read_html() |> 
-                               html_elements("a") |> # odkazy často hledáme u HTML znaku 'a'
-                               html_text() |> # sebereme odkazy jako text
-                               str_subset("^[0-9]"))) |> # regulárním výrazem se zaměříme jen na řetězce, které začínají číslem
-  mutate(path_final = map(path1, # funkci map() vysvětlíme později
-                          \(x) str_c(x,
-                                     x |> 
-                                       read_html() |> 
-                                       html_elements("a") |> 
-                                       html_text() |> 
-                                       str_subset("\\.zip$")))) |> # regulární výrazem se zaměříme jen na řetězce končící na '.zip$'; dvě zpětná lomítka jsou escape
+tab2 <- 
+  tibble(
+    path1 = str_c(url2,
+                  url2 |>
+                    read_html() |>
+                    html_elements("a") |> # odkazy často hledáme u HTML znaku 'a'
+                    html_text() |> # sebereme odkazy jako text
+                    str_subset("^[0-9]") # regulárním výrazem se zaměříme jen na řetězce, které začínají číslem
+                  )
+    ) |> 
+  mutate(
+    path_final = map( # funkci map() vysvětlíme vzápětí
+      path1,
+      \(x) {
+        str_c(x,
+              x |>
+                read_html() |>
+                html_elements("a") |>
+                html_text() |>
+                str_subset("\\.zip$") # regulární výrazem se zaměříme jen na řetězce končící na '.zip$'; dvě zpětná lomítka jsou escape
+              )
+        }
+      )
+    ) |> 
   unnest(path_final) |> # zahnízděná data v seznamu odhnízdíme
   select(-path1)
 
-# prohlédneme
+# prohlédneme výsledek
 tab2
 
-# teď bychom mohli stáhnout všechny ZIP soubory pomocí funkce download.file() atd.
+# teď bychom mohli stáhnout všechny ZIP soubory pomocí funkce download.file(), rozbalit je funkcí unzip(), soubory z vnitřku načíst atd.
 ```
 
 ## Hierarchická data
 
-Hierarchická data jsou na internetu velmi rozšířená. Dosti často jde o tzv. JSON soubory, které jsou plné složených závorek a hlupoko zahnízděných dat. V knize @wickham2023 je jim věnována kap. 23. Pokud jde např. o JSON soubory s otevřenými daty ČHMÚ, osvědčují se funkce balíčku `jsonlite()`.
+Hierarchická data jsou na internetu velmi rozšířená. Dosti často jde o tzv. JSON soubory, které jsou plné složených závorek a hluboko zahnízděných dat. V knize @wickham2023 je jim věnována kap. 23. Pokud jde např. o JSON soubory s otevřenými daty ČHMÚ, osvědčují se funkce balíčku `jsonlite`.
 
 Ukažme si např. práci s metadaty vodoměrných stanic.
 
@@ -89,66 +104,184 @@ Ukažme si např. práci s metadaty vodoměrných stanic.
 # nejprve url souboru
 url3 <- "https://opendata.chmi.cz/hydrology/historical/metadata/meta1.json"
 
-# používáme hodně operátory $, protože se potřebujeme dostat hluboko v seznamu
-# nejprve se dostáváme k matici s daty, kterou konvertujeme na tibble (přes data frame)
+# poté konverze do seznamu funkcí jsonlite::fromJSON()
+meta <- 
+  jsonlite::fromJSON(url3)
+
+# používáme zde hodně operátory $, protože se potřebujeme dostat hluboko v seznamu
+# využíváme zde skutečnosti, že seznam má prvky pojmenované
+# nejprve se dostáváme k matici s daty, kterou konvertujeme na tibble (záměrně přes data frame, jinak bychom se museli zdlouhavě zdržovat s opravami názvů sloupců)
 # poté nastavujeme hlavičku, kterou si ale musíme také napřed nějak zpracovat
-meta <- jsonlite::fromJSON(url3)$data$data$values |> 
-  as.data.frame() |> 
-  as_tibble() |> 
-  set_names(jsonlite::fromJSON(url3)$data$data$header |> # funkce set_names() pochází z balíčku purrr
-              str_split(",") |> unlist()) |> 
+meta <- 
+  meta$data$data$values |>
+  as.data.frame() |>
+  as_tibble() |>
+  set_names(
+    meta$data$data$header |> # funkce set_names() pochází z balíčku purrr
+      str_split_1(",") # tato funkce rovnou vrací vektor namísto seznamu
+  ) |> 
   janitor::clean_names() # tady už jen uklízíme názvy sloupců
 
 # klidně zkoušejte kód pouštět postupně, ať víte, co se za jednotlivými pipy děje
 
-# prohlédneme
+# prohlédneme výsledek
 meta
 ```
 
+Ještě by to zřejmě chtělo postarat se o typy jednotlivých sloupců.
+
 ## Funkcionální programování
 
-Jak nahoře aplikovaná funkce `map()`, tak poté aplikovaná funkce `set_names()` patří do balíčku `purrr`, který se v *tidyverse* zaměřuje na funkcionální programování. Základem funkcionálního programování je tzv. mapping vektorizované funkce. Jde o aplikaci jakýchsi *for cyklů*, ale mnohem efektivnější.
+Jak nahoře aplikovaná funkce `map()`, tak poté aplikovaná funkce `set_names()` pochází z balíčku `purrr`, který se v *tidyverse* zaměřuje na tzv. funkcionální programování. Základem funkcionálního programování je tzv. *mapping* vektorizované funkce. Jde o aplikaci jakýchsi *for cyklů*, ale mnohem efektivnější.
 
-Funkce `map()` zde má hned několik podob, a to podle toho, co vrací, nebo přes kolik argumentů mapujeme. Standardně funkce `map()` vrací seznam a pokud je uzavřena ve funkci `mutate()` vrátí nám tento seznam do sloupce nějaké tabulky. Někdy jsou ale splněny podmínky pro zjednodušený objekt, jako je vektor, a poto existují varianty `map_vec()`, `map_chr()`, `map_int()`, `map_dbl()` apod. Podle počtu argumenů pak rozlišujeme funkce `map()`, `map2()` nebo `pmap()`.
+Funkce `map()` zde má hned několik podob, a to podle toho, co vrací, nebo přes kolik zástupných proměnných mapujeme. Standardně funkce `map()` vrací seznam a pokud je uzavřena ve funkci `mutate()` vrátí nám tento seznam do sloupce nějaké tabulky. Někdy jsou ale splněny podmínky pro vrácení zjednodušeného objekt, jako je vektor, a poto existují varianty `map_vec()`, `map_chr()`, `map_int()`, `map_dbl()` apod. Podle počtu argumenů pak rozlišujeme funkce `map()`, `map2()` nebo `pmap()`.
 
 Kromě funkce `map()` je potřeba rozlišovat také funkci `walk()`, která je určena pro tzv. vedlejší efekty, jako je ukládání souborů nebo kreslení grafů s dynamickými změnami. U funkce `walk()` pak také rozeznáváme funkce `walk2()`, `pwalk()` apod.
 
-Funkce mapujeme přes vektory a seznamy nebo jejich kombinace. Mapované funkce mohou být pojmenované (tj. existují v základním `R` nebo v nějakém balíčku) nebo nepojmenované (anonymní[^1]). A jak již víme z dřívějška, mezi těmito typy funkcí je potřeba odlišovat – pojmenovaná funkce, pokud už jí nebudeme upřesňovat žádné další argumenty, nepotřebuje končit prázdnými závorkami, anonymní funkce naopak končí závorkami. Anonymní funkce v současném `R` můžeme uvozovat zpětným lomítkem nasledovaným oblými závorkami, ve kterých říkáme, jak budeme označovat zastupující proměnné. Anonymní funkce mohou samozřejmě být složené, a to i s pipy.
+Funkce mapujeme přes vektory a seznamy nebo jejich kombinace. Mapované funkce mohou být pojmenované (tj. existují v základním `R` nebo v nějakém balíčku) nebo nepojmenované (anonymní[^1]). A jak již víme z dřívějška, mezi těmito typy funkcí je potřeba odlišovat – pojmenovaná funkce, pokud už jí nebudeme upřesňovat žádné další argumenty, nepotřebuje končit prázdnými závorkami, anonymní funkce naopak končí závorkami. Anonymní funkce v současném `R` můžeme uvozovat zpětným lomítkem nasledovaným oblými závorkami, ve kterých říkáme, jak budeme označovat zástupné proměnné. Anonymní funkce mohou samozřejmě být složené, a to i s pipy.
 
-[^1]: Někdy se také těmto funkcím říká *lambda*.
+[^1]: Někdy se také těmto funkcím říká *lambda* funkce.
 
 I když je pro to možné použít pouze funkci `mutate()`, demonstrujme vlastnosti funkce `map()` např. u slepování textových řetězců s názvem profilu s názvem toku.
 
 ```{r}
 #| label: funkcionalni-programovani
 # zde rovnou ukážeme i kombinaci s funkcí mutate()
-meta <- meta |> 
-  mutate(spojeno = map2(station_name,
-                        stream_name,
-                        \(x, y) str_c(x, y, sep= "_")))
+meta <- 
+  meta |> 
+  mutate( # protože si přejeme přidat nový sloupec
+    spojeno = map2( # mapujeme přes dva sloupce
+      station_name, # první sloupec (v mapované funkci jako x)
+      stream_name, # druhý sloupec (v mapované funkci jako y)
+      \(x, y) { # ale zástupné proměnné můžeme nazvat i jinak
+        str_c(x, y, sep = "_") # ve složených závorkách je pak mapovaná funkce
+      }
+    )
+  )
 
 # prohlédneme zájmovou část tabulky
 meta |> 
-  select(obj_id:stream_name,
-         spojeno)
+  select(
+    obj_id:stream_name,
+    spojeno
+  )
 
 # nový sloupec je seznam, který můžeme tzv. odhnízdit funkcí unnest()
 meta |> 
-  select(obj_id:stream_name,
-         spojeno) |> 
-  unnest(spojeno) # současné verze R chtějí již vědět, který sloupec chceme odhnízdit
-
-# kdyby v seznamu byla tabulka s více řádky, řádky nalevo by se zduplikovaly
+  select(
+    obj_id:stream_name,
+    spojeno
+  ) |> 
+  unnest(spojeno) # současné verze R chtějí vědět, který sloupec chceme odhnízdit
 
 # k cíli s nezahnízděným sloupcem se můžeme dostat i trochu jinak
-meta <- meta |> 
-  mutate(spojeno = map2_chr(station_name,
-                            stream_name,
-                            \(x, y) str_c(x, y, sep= "_")))
+meta <- 
+  meta |> 
+  mutate(
+    spojeno = map2_chr(
+      station_name,
+      stream_name,
+      \(x, y) {
+        str_c(x, y, sep = "_")
+      }
+    )
+  )
 
 meta |> 
-  select(obj_id:stream_name,
-         spojeno)
+  select(
+    obj_id:stream_name,
+    spojeno
+  )
 ```
 
 Funkcionální programování je v knize @wickham2023 obsaženo v kap. 26. Experimentální funkce balíčku `purrr` dovolují už i paralelizaci mapování – viz funkci `in_parallel()`. Je k tomu potřeba mít ještě nainstalovaný balíček `mirai`.
+
+## Rastrová geodata
+
+Rastrová geodata jsou většinou moc velká, a proto u nich existují strategie načítání jenom toho, co pro práci v `R` zrovna potřebujeme. Proto také od začátku kurzu není doporučováno ukládát do a načítat ze souborů typu .RData. Když načteme rastrová geodata, v naprosté většině se v Globálním prostředí ukáže, že daný objekt reprezentuje pouze formální třídu `SpatRaster`. Při tisku do konzole vidíme často jen určitou hlavičku s maximy a minimy hodnot v jednotlivých vrstvách. Více hodnot se z rastrových souborů načítá až tehdy, potřebujeme-li nad nimi provádět výpočty, nebo třeba jen kreslit. Zásadní při zpracování rastrových geodat v `R` je balíček `terra` [@terra][^2]. Pro odkazování se na rastrová geodata ze souborů používáme funkci `rast()`. Ukažme si, že se lze odkázat i na rastrová geodata v souborech na internetu, využijme k tomu např. scénářová rastrová geodata vytvořená českými klimatology.
+
+[^2]: Nejen to, balíček `terra` obsahuje funkce i pro zpracování vektorových geodat třídy `SpatVector`.
+
+```{r}
+#| label: rastrova-geodata-nacitani
+# načteme dva nové balíčky
+xfun::pkg_attach(
+  "terra",
+  "tmap"
+)
+
+# pro demonstraci vybereme pouze teplotu vzduchu a pouze scénář SSP2-4.5
+# víme, že na odkaze https://www.perun-klima.cz/scenare/data/SSP245_T_year_asc.zip najdeme ZIP soubor se čtyřmi rastrovými soubory (v ASC formátu)
+# názvy souborů můžeme zjistit po stažení a nahlédnutí do ZIP souboru
+# využijeme tzv. GDAL řetízky a načteme si soubory programaticky
+r1 <- rast("/vsizip/vsicurl/https://www.perun-klima.cz/scenare/data/SSP245_T_year_asc.zip/SSP245_T_2021-2040_year.asc")
+
+r2 <- rast("/vsizip/vsicurl/https://www.perun-klima.cz/scenare/data/SSP245_T_year_asc.zip/SSP245_T_2041-2060_year.asc")
+
+r3 <- rast("/vsizip/vsicurl/https://www.perun-klima.cz/scenare/data/SSP245_T_year_asc.zip/SSP245_T_2061-2080_year.asc")
+
+r4 <- rast("/vsizip/vsicurl/https://www.perun-klima.cz/scenare/data/SSP245_T_year_asc.zip/SSP245_T_2081-2100_year.asc")
+
+# funkcí c() můžeme vrstvy spojit, jako bychom tvořili vektor nebo seznam
+r <- c(r1, r2, r3, r4)
+
+# podíváme se jak vypadá hlavička objektu při tisku do konzole
+r 
+
+# chybí zde informace o tzv. souřadnicovém referenčním systému (crs), ale my víme, že je to crs s EPSG kódem 32633 (je to uvedeno na webových stránkách) 
+# terra potřebuje pro definici crs znát nejprve autoritu, pak kód
+# crs zde nastavujeme funkcí crs()
+crs(r) <- "EPSG:32633" # akceptovaná jsou i malá písmena
+
+r
+
+# v balíčku tmap existují výborné funkce pro kreslení rastrových geodat
+# při výběru vrstvy pro kreslení můžeme použít dvojité hranaté závorky
+tm_shape(r[[1]]) + # vybereme průměry za období 2021-2040
+  tm_raster(
+    col.scale = tm_scale_continuous(
+      values = "brewer.reds" # vybíráme lepší barevnou paletu 
+      ),
+    col.legend = tm_legend(
+      reverse = T # obracíme pořadí barev v legendě
+      )
+    )
+```
+
+Funkce `rast()` toho umí mnohem více a vyplatí se prostudovat její dokumentaci. K ukládání rastrových geodat do souboru naopak slouží funkce `writeRaster()` nebo `writeCDF()`, to podle toho, jestli chceme, aby výsledkem byl NetCDF soubor (s příponou .nc; mj. velmi oblíbený v klimatologii)[^3], či jiný formát, jako je např. GeoTIFF (s příponou .tif). Vypočítejme např. průměrnou teplotu vzduchu pro celé období 2021--2100 a uložme výsledek do GeoTIFF souboru.
+
+[^3]: Aby funkce pracovala správně, potřebujeme mít nainstalovaný balíček `ncdf4`. Když nebude nainstalovaný, objeví se o tom hláška.
+
+```{r}
+#| label: rastr-vazeny-prumer-a-ulozeni
+# správně bychom měli počítat vážené průměry, kde vahami by měly počty dnů v jednotlivých obdobích
+# váhy již získat umíme, zaměstnejme např. intervaly
+vahy <- c(
+  ymd(20210101) %--% ymd(20410101),
+  ymd(20410101) %--% ymd(20610101),
+  ymd(20610101) %--% ymd(20810101),
+  ymd(20810101) %--% ymd(21010101)) / days(1)
+
+vahy
+
+# nyní můžeme váhy využít pro výpočet váženého průměru rastrových vrstev (počítá se napříč všemi vrstvami, tj. pro každou buňku dostaneme časový průměr)
+# k tomuto dobře poslouží funkce terra::weighted.mean()
+tavg <- weighted.mean(r, w = vahy) |> 
+  round(1) # zaokrouhlujeme, protože nemá smysl uvádět teplotu na více jak jedno desetinné místo
+
+# prohlédněme hlavičku
+# je zde skutečně už jenom jedna vrstva
+tavg
+
+# jména vrstev můžeme opravit funkcí terra::names()
+names(tavg) <- "tavg"
+
+# podobně existuje funkce terra::time() pro nastavování času u vrstev
+
+# zapišme výsledek do GeoTIFF souboru
+writeRaster(
+  tavg,
+  "outputs/tavg.tif", # máme založenou složku outputs
+  overwrite = T
+  ) # jinak bychom při opakovaném uložení stejného souboru naráželi na existující soubor
+```
